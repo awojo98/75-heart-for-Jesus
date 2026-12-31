@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#eee5d5">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="75 Heart for Jesus">
+<title>75 Heart for Jesus</title>
+<style>
+:root{--paper:#f3ecdf;--paper2:#fffaf1;--ink:#41362f;--muted:#817369;--rose:#a96f72;--rose2:#d8b5ad;--gold:#b08b4d;--line:#dfd2bf;--sage:#87917a;--shadow:0 12px 35px #604a3212}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:Georgia,'Times New Roman',serif;min-height:100vh}
+button,input,textarea,select{font:inherit}button{cursor:pointer}
+header{padding:18px 18px 13px;text-align:center;border-bottom:1px solid var(--line);background:linear-gradient(135deg,#f8f1e5,#eee3d2)}
+.eyebrow{font:10px Arial,sans-serif;letter-spacing:3px;text-transform:uppercase;color:var(--gold)}
+h1{font-size:clamp(26px,7vw,38px);font-weight:normal;margin:7px 0 3px;color:#704d4e}
+.subtitle{font-style:italic;color:var(--muted);font-size:13px}
+.shell{max-width:900px;margin:auto;padding:14px 13px 100px}
+nav{display:flex;gap:7px;overflow:auto;padding:4px 1px 12px;scrollbar-width:none}nav::-webkit-scrollbar{display:none}
+nav button{white-space:nowrap;border:1px solid var(--line);background:#f9f3e9;color:var(--muted);border-radius:22px;padding:9px 13px;font:12px Arial,sans-serif}
+nav button.active{background:var(--rose);color:white;border-color:var(--rose)}
+.page{display:none}.page.active{display:block}
+.card{background:var(--paper2);border:1px solid var(--line);border-radius:15px;padding:16px;margin:0 0 13px;box-shadow:var(--shadow)}
+.card h2{font-size:20px;font-weight:normal;color:#80595a;margin:0 0 12px}
+.card h3{font-size:15px;font-weight:normal;margin:14px 0 7px;color:#725b4e}
+.muted{color:var(--muted)}.small{font:11px Arial,sans-serif;color:var(--muted);line-height:1.5}
+.hero{background:linear-gradient(145deg,#875f60,#a77978);color:#fff9ef;border:0;padding:20px}
+.hero h2{color:#fff9ef;font-size:23px}.hero .muted{color:#f2ded5}
+.heroRow{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.big{font-size:44px;line-height:1}.gold{color:#e8cb8e}
+.progress{height:8px;border-radius:8px;background:#e7dbcc;overflow:hidden;margin:10px 0}.progress span{display:block;height:100%;background:var(--gold);width:0%}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.stat{background:#f7f0e5;border:1px solid var(--line);border-radius:11px;padding:12px}.stat b{display:block;font-size:23px;font-weight:normal;color:#81595a}.stat span{font:10px Arial,sans-serif;color:var(--muted);text-transform:uppercase;letter-spacing:1px}
+label{display:block;font:12px Arial,sans-serif;color:#75665c;margin:10px 0 5px}
+input,textarea,select{width:100%;border:1px solid var(--line);background:#fffdf8;border-radius:9px;padding:11px;color:var(--ink);outline-color:var(--rose)}
+textarea{min-height:85px;resize:vertical}
+.row{display:flex;gap:9px;align-items:center}.row>*{flex:1;min-width:0}
+.btn{border:0;border-radius:22px;background:var(--rose);color:white;padding:10px 15px;font:12px Arial,sans-serif}
+.btn.secondary{background:#eee3d4;color:#705b50;border:1px solid var(--line)}
+.btn.goldbtn{background:var(--gold)}.btn.danger{background:#8c5554}
+.checklist{display:grid;gap:8px}
+.check{display:flex;gap:10px;align-items:flex-start;padding:10px;background:#f8f2e8;border:1px solid #e9dfd0;border-radius:10px;font:13px Arial,sans-serif}
+.check input{width:18px;height:18px;accent-color:var(--rose);margin:0;flex:none}.check strong{font-weight:normal;display:block;color:#55473e}.check small{display:block;color:var(--muted);font-size:10px;margin-top:3px}
+.quote{font-size:17px;line-height:1.5;font-style:italic;color:#705052}.verse{font:11px Arial,sans-serif;letter-spacing:1px;color:var(--gold);text-transform:uppercase;margin-top:8px}
+.divider{border:0;border-top:1px solid var(--line);margin:14px 0}
+.dayhead{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.dayhead h2{margin:0}.pill{font:10px Arial,sans-serif;background:#eee3d4;padding:6px 9px;border-radius:20px;color:#765e4f}
+.calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}.calday{min-height:42px;border:1px solid var(--line);border-radius:7px;background:#faf5ec;padding:5px 2px;text-align:center;font:11px Arial,sans-serif;color:var(--ink)}
+.calday.today{border:2px solid var(--rose)}.calday.feast{background:#eee1d0}.calday .dot{display:block;color:var(--rose);font-size:8px}
+.feastrow{padding:9px 0;border-bottom:1px solid #eee5d8;font-size:13px}.feastrow:last-child{border:0}.feastrow b{color:#81595a;font-weight:normal}.feastrow small{display:block;color:var(--muted);font:10px Arial,sans-serif;margin-top:3px}
+.photoGrid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.photo{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#f7f0e5}.photo img{width:100%;aspect-ratio:1;object-fit:cover;display:block}.photo div{padding:7px;font:10px Arial,sans-serif;color:var(--muted)}
+footer{text-align:center;font-style:italic;color:#9b8878;font-size:11px;padding:18px}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#51423b;color:white;border-radius:24px;padding:10px 16px;font:12px Arial,sans-serif;display:none;z-index:5;max-width:90%;text-align:center}
+@media(min-width:650px){.shell{padding-top:22px}.grid{grid-template-columns:repeat(4,1fr)}.photoGrid{grid-template-columns:repeat(4,1fr)}}
+</style>
+</head>
+<body>
+<header><div class="eyebrow">A 75-day offering · mind · body · soul</div><h1>75 Heart for Jesus</h1><div class="subtitle">“Create in me a clean heart, O God.” · Psalm 51:10</div></header>
+<div class="shell">
+<nav id="nav">
+<button class="active" data-page="home">Home</button><button data-page="habits">Faith & Habits</button><button data-page="exercise">Exercise</button><button data-page="nutrition">Nutrition & Water</button><button data-page="journal">Daily Journal</button><button data-page="photos">Photo Log</button><button data-page="calendar">Liturgical Calendar</button><button data-page="prayer">Prayer</button><button data-page="progress">Progress</button>
+</nav>
+<main>
+<section id="home" class="page active">
+<div class="card hero"><div class="heroRow"><div><div class="eyebrow" style="color:#f0d6aa">Your daily offering</div><h2 id="welcome">One day at a time, with Jesus.</h2><div class="muted" id="todayText"></div></div><div style="text-align:center"><div class="big gold" id="dayNum">1</div><div class="small" style="color:#f2ded5">OF 75</div></div></div><div class="progress"><span id="overallBar"></span></div><div class="small" style="color:#f2ded5" id="overallText"></div></div>
+<div class="grid"><div class="stat"><b id="streak">0</b><span>Day streak</span></div><div class="stat"><b id="completed">0/7</b><span>Today's habits</span></div><div class="stat"><b id="daysLeft">75</b><span>Days remaining</span></div><div class="stat"><b id="massCount">0</b><span>Masses logged</span></div></div>
+<div class="card"><h2>✧ Scripture for today</h2><div class="quote" id="dailyVerse"></div><div class="verse" id="verseRef"></div><p class="small" id="versePrompt"></p></div>
+<div class="card"><h2>Today's focus</h2><div id="todayFeast" class="muted" style="font-size:14px;line-height:1.5"></div><hr class="divider"><button class="btn" onclick="go('habits')">Begin today's offering</button></div>
+</section>
+<section id="habits" class="page">
+<div class="card"><div class="dayhead"><h2>Faith & Daily Habits</h2><span class="pill" id="habitDate"></span></div><p class="small">Check off each offering as you complete it. Your progress is saved on this device.</p><div class="checklist" id="habitList"></div><label>Weekly Mass date / notes</label><input id="massNote" placeholder="e.g. Sunday Mass · 10:30 AM"><button class="btn secondary" onclick="saveMass()">Save Mass note</button></div>
+<div class="card"><h2>Daily intention</h2><textarea id="intention" placeholder="Jesus, today I offer You..."></textarea><button class="btn" onclick="saveField('intention')">Save intention</button></div>
+</section>
+<section id="exercise" class="page">
+<div class="card"><h2>Movement & Recovery</h2><p class="small">Choose movement that supports your body. Rest and recovery count, too.</p><label>Activity</label><select id="activity"><option value="">Choose an activity</option><option>Strength training</option><option>Walking</option><option>Cardio</option><option>Yoga / mobility</option><option>Rest / recovery</option><option>Other</option></select><div class="row"><div><label>Minutes</label><input id="minutes" type="number" min="0" placeholder="30"></div><div><label>How did you feel?</label><select id="feeling"><option>Good</option><option>Strong</option><option>Okay</option><option>Tired</option><option>Rested</option></select></div></div><label>Notes</label><textarea id="exerciseNotes" placeholder="What did you do? How did your body feel?"></textarea><button class="btn" onclick="saveExercise()">Save movement</button></div>
+<div class="card"><h2>Gentle reminder</h2><p class="quote">“Your body is a temple of the Holy Spirit.”</p><div class="verse">1 Corinthians 6:19</div><p class="small">Consistency is not punishment. Treat your body with patience, gratitude, and care.</p></div>
+</section>
+<section id="nutrition" class="page">
+<div class="card"><h2>Nourish your body</h2><div class="grid"><div class="stat"><b>2,050</b><span>Calorie guide · kcal</span></div><div class="stat"><b>140 g</b><span>Protein goal</span></div><div class="stat"><b>80–100 oz</b><span>Water goal</span></div></div>
+<label>Calories today</label><input id="calories" type="number" min="0" placeholder="0"><label>Protein (grams)</label><input id="protein" type="number" min="0" placeholder="0"><label>Water (ounces)</label><input id="water" type="number" min="0" placeholder="0"><div class="row" style="margin-top:12px"><button class="btn" onclick="saveNutrition()">Save today's totals</button><button class="btn secondary" onclick="addWater(8)">+ 8 oz water</button></div><hr class="divider"><div class="small" id="nutritionSummary">Your daily totals will appear here.</div></div>
+<div class="card"><h2>A note on nourishment</h2><p class="small">These are the goals you selected as a planning guide, not a pass/fail test. Adjust for hunger, activity, health needs, and professional guidance. Hydration needs vary.</p></div>
+</section>
+<section id="journal" class="page">
+<div class="card"><h2>Daily journal</h2><label>What am I grateful for today?</label><textarea id="gratitude"></textarea><label>Where did I notice God today?</label><textarea id="godMoment"></textarea><label>What challenged me?</label><textarea id="challenge"></textarea><label>What am I surrendering to Jesus?</label><textarea id="surrender"></textarea><label>Reflection / prayer</label><textarea id="reflection"></textarea><button class="btn" onclick="saveJournal()">Save journal entry</button></div>
+</section>
+<section id="photos" class="page">
+<div class="card"><h2>Photo progression log</h2><p class="small">Photos are kept on this device. Choose a date and add a private note. Images are not uploaded anywhere.</p><label>Add a progress photo</label><input id="photoFile" type="file" accept="image/*" capture="environment"><label>Date</label><input id="photoDate" type="date"><label>Note (optional)</label><input id="photoNote" placeholder="A little note to future me"><button class="btn" onclick="addPhoto()">Save photo</button></div>
+<div class="card"><h2>Your journey in pictures</h2><div id="photoGrid" class="photoGrid"><p class="small">Your photos will appear here.</p></div></div>
+</section>
+<section id="calendar" class="page">
+<div class="card"><h2>Liturgical calendar · 2027</h2><p class="small">United States calendar highlights during the 75-day journey. Sundays and solemnities are marked.</p><div class="row"><button class="btn secondary" onclick="changeMonth(-1)">←</button><div id="monthTitle" style="text-align:center;color:#80595a"></div><button class="btn secondary" onclick="changeMonth(1)">→</button></div><div class="calendar" id="calendarGrid" style="margin-top:12px"></div><hr class="divider"><div id="feastList"></div></div>
+</section>
+<section id="prayer" class="page">
+<div class="card"><h2>The 75 Heart Prayer</h2><p class="quote">Lord Jesus, I give You these 75 days. Shape my heart to seek You first. Teach me discipline without pride, strength without vanity, and gentleness toward the body You entrusted to me. Help me choose what is good when it is difficult, return to You when I fall short, and recognize Your grace in every small step. May my thoughts, words, habits, and actions draw me closer to Your Sacred Heart. Mary, Mother of God, pray for me. Amen.</p></div>
+<div class="card"><h2>Prayer intentions</h2><textarea id="prayerIntentions" placeholder="Write the people and intentions you are carrying in prayer..."></textarea><button class="btn" onclick="saveField('prayerIntentions')">Save intentions</button><hr class="divider"><h3>Prayer reminders</h3><p class="small">Morning offering · Angelus · Rosary · Evening examen · Prayer for perseverance</p></div>
+</section>
+<section id="progress" class="page">
+<div class="card"><h2>Your progress</h2><div class="grid"><div class="stat"><b id="pDays">0</b><span>Days checked in</span></div><div class="stat"><b id="pHabits">0</b><span>Habits completed</span></div><div class="stat"><b id="pStreak">0</b><span>Current streak</span></div><div class="stat"><b id="pPhotos">0</b><span>Progress photos</span></div></div><div class="progress"><span id="pBar"></span></div><p class="small" id="pText"></p><hr class="divider"><h3>Milestones</h3><div id="milestones" class="checklist"></div></div>
+<div class="card"><h2>Backup & privacy</h2><p class="small">Your entries are stored locally in this browser on this device. They do not sync automatically between devices and may be lost if you clear Safari website data. Export a backup periodically.</p><div class="row"><button class="btn" onclick="exportData()">Export backup</button><button class="btn secondary" onclick="document.getElementById('importFile').click()">Import backup</button></div><input id="importFile" type="file" accept="application/json" style="display:none" onchange="importData(event)"><hr class="divider"><button class="btn danger" onclick="resetData()">Reset all app data</button></div>
+</section>
+</main>
+<footer>Ad maiorem Dei gloriam · For the greater glory of God</footer>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+const START='2027-01-01',END='2027-03-16';
+const habitDefs=[
+ ['rosary','Pray a Rosary','Spend time with Mary and contemplate the life of Jesus.'],
+ ['scripture','Read Scripture','Read at least one Bible chapter.'],
+ ['movement','Move or recover','Complete intentional movement or choose restorative rest.'],
+ ['protein','Nourish with intention','Work toward your protein goal with balanced meals.'],
+ ['water','Hydrate','Aim for your daily water range.'],
+ ['gratitude','Practice gratitude','Name at least one thing you are grateful for.'],
+ ['speech','Guard your words','Abstain from gossip; choose kindness and charity.']
+];
+const feasts=[
+ ['2027-01-01','Mary, the Holy Mother of God','Solemnity'],
+ ['2027-01-03','The Epiphany of the Lord','Solemnity · transferred in the United States'],
+ ['2027-01-10','The Baptism of the Lord','Feast'],
+ ['2027-02-02','The Presentation of the Lord','Feast'],
+ ['2027-02-03','Saint Blaise','Optional memorial'],
+ ['2027-02-10','Ash Wednesday','Beginning of Lent · day of fasting and abstinence'],
+ ['2027-02-11','Our Lady of Lourdes','Optional memorial'],
+ ['2027-02-14','Sixth Sunday in Ordinary Time','Sunday'],
+ ['2027-02-17','Seven Founders of the Servite Order','Optional memorial'],
+ ['2027-02-22','The Chair of Saint Peter the Apostle','Feast'],
+ ['2027-03-07','Third Sunday of Lent','Sunday'],
+ ['2027-03-14','Fourth Sunday of Lent · Laetare Sunday','Sunday'],
+ ['2027-03-15','Saint Louise de Marillac','Optional memorial']
+];
+const scripture=[
+ ['Psalm 51:10','Create in me a clean heart, O God.','Ask God to renew your heart and make your intentions pure.'],
+ ['Matthew 6:33','Seek first the kingdom of God.','What would it look like to put God first in one choice today?'],
+ ['Philippians 4:13','I can do all things through Christ who strengthens me.','Invite Christ into the part of today that feels difficult.'],
+ ['1 Corinthians 10:31','Whatever you do, do everything for the glory of God.','Offer an ordinary task to God with love.'],
+ ['Galatians 6:9','Let us not grow weary in doing what is right.','Small faithful steps matter. Keep going with patience.'],
+ ['Romans 12:2','Be transformed by the renewal of your mind.','Notice one thought you can replace with truth and hope.'],
+ ['John 15:5','Whoever remains in me and I in him will bear much fruit.','Make a little quiet space to remain with Jesus.'],
+ ['Proverbs 3:5','Trust in the Lord with all your heart.','Name one thing you can entrust to God today.'],
+ ['Isaiah 40:31','Those who hope in the Lord will renew their strength.','Let rest and perseverance both be acts of trust.'],
+ ['Luke 1:38','May it be done to me according to your word.','Practice Mary’s openness to God in one situation today.']
+];
+let data=load();let monthCursor=0;
+function load(){try{return JSON.parse(localStorage.getItem('75hj-data'))||{days:{},fields:{},photos:[]}}catch(e){return {days:{},fields:{},photos:[]}}}
+function persist(){localStorage.setItem('75hj-data',JSON.stringify(data))}
+function dateKey(){let d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')}
+function journeyDay(){let now=new Date(dateKey()+'T12:00:00'),start=new Date(START+'T12:00:00');return Math.floor((now-start)/86400000)+1}
+function dayData(k=dateKey()){if(!data.days[k])data.days[k]={habits:{},fields:{}};return data.days[k]}
+function toast(t){let el=document.getElementById('toast');el.textContent=t;el.style.display='block';setTimeout(()=>el.style.display='none',2200)}
+function go(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));if(id==='calendar')renderCalendar();if(id==='photos')renderPhotos();if(id==='progress')renderProgress();if(id==='nutrition')fillNutrition();if(id==='journal')fillJournal();if(id==='habits')renderHabits();window.scrollTo({top:0,behavior:'smooth'})}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>go(b.dataset.page));
+function feastFor(k){return feasts.find(f=>f[0]===k)}
+function renderHome(){let n=journeyDay(),clamped=Math.max(0,Math.min(75,n));document.getElementById('dayNum').textContent=clamped||'—';document.getElementById('todayText').textContent=new Date().toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric',year:'numeric'});document.getElementById('overallBar').style.width=(clamped/75*100)+'%';document.getElementById('overallText').textContent=clamped+' of 75 days · '+Math.max(0,75-clamped)+' remaining';let d=dayData(),count=habitDefs.filter(h=>d.habits[h[0]]).length;document.getElementById('completed').textContent=count+'/7';let streak=calcStreak();document.getElementById('streak').textContent=streak;document.getElementById('daysLeft').textContent=Math.max(0,75-clamped);document.getElementById('massCount').textContent=Object.values(data.days).filter(x=>x.massNote).length;let v=scripture[(Math.max(1,clamped)-1)%scripture.length];document.getElementById('dailyVerse').textContent='“'+v[1]+'”';document.getElementById('verseRef').textContent=v[0];document.getElementById('versePrompt').textContent=v[2];let f=feastFor(dateKey());document.getElementById('todayFeast').textContent=f?f[1]+' — '+f[2]:'Today is an invitation to live the liturgical season with attention and love.'}
+function calcStreak(){let today=new Date(dateKey()+'T12:00:00'),s=0;for(let i=0;i<75;i++){let dt=new Date(today);dt.setDate(dt.getDate()-i);let k=dt.toISOString().slice(0,10),d=data.days[k];if(d&&habitDefs.some(h=>d.habits&&d.habits[h[0]]))s++;else if(i===0)continue;else break}return s}
+function renderHabits(){let d=dayData();document.getElementById('habitDate').textContent=dateKey();document.getElementById('habitList').innerHTML=habitDefs.map(h=>`<label class="check"><input type="checkbox" ${d.habits[h[0]]?'checked':''} onchange="toggleHabit('${h[0]}',this.checked)"><span><strong>${h[1]}</strong><small>${h[2]}</small></span></label>`).join('');document.getElementById('massNote').value=d.massNote||'';document.getElementById('intention').value=d.fields.intention||''}
+function toggleHabit(k,v){dayData().habits[k]=v;persist();renderHome();renderProgress()}
+function saveMass(){dayData().massNote=document.getElementById('massNote').value;persist();renderHome();toast('Mass note saved')}
+function saveField(id){dayData().fields[id]=document.getElementById(id).value;persist();toast('Saved')}
+function saveExercise(){let d=dayData();d.exercise={activity:activity.value,minutes:minutes.value,feeling:feeling.value,notes:exerciseNotes.value};persist();toast('Movement saved')}
+function fillNutrition(){let n=dayData().nutrition||{};calories.value=n.calories||'';protein.value=n.protein||'';water.value=n.water||'';nutritionSummary.textContent=n.calories||n.protein||n.water?`Today: ${n.calories||0} kcal · ${n.protein||0}g protein · ${n.water||0} oz water`:'Your daily totals will appear here.'}
+function saveNutrition(){dayData().nutrition={calories:calories.value,protein:protein.value,water:water.value};persist();fillNutrition();toast('Nutrition saved')}
+function addWater(x){water.value=Number(water.value||0)+x;saveNutrition()}
+function fillJournal(){let f=dayData().fields;['gratitude','godMoment','challenge','surrender','reflection'].forEach(k=>document.getElementById(k).value=f[k]||'')}
+function saveJournal(){['gratitude','godMoment','challenge','surrender','reflection'].forEach(k=>dayData().fields[k]=document.getElementById(k).value);persist();toast('Journal entry saved')}
+async function addPhoto(){let file=photoFile.files[0];if(!file){toast('Choose a photo first');return}let reader=new FileReader();reader.onload=()=>{data.photos.push({src:reader.result,date:photoDate.value||dateKey(),note:photoNote.value||''});persist();photoFile.value='';photoNote.value='';renderPhotos();toast('Photo saved on this device')};reader.readAsDataURL(file)}
+function renderPhotos(){let g=document.getElementById('photoGrid');g.innerHTML=data.photos.length?data.photos.slice().reverse().map((p,i)=>`<div class="photo"><img src="${p.src}" alt="Progress photo"><div>${p.date}${p.note?' · '+escapeHtml(p.note):''}<br><button class="btn secondary" style="padding:5px 8px;margin-top:5px" onclick="deletePhoto(${data.photos.length-1-i})">Delete</button></div></div>`).join(''):'<p class="small">Your photos will appear here.</p>'}
+function deletePhoto(i){if(confirm('Delete this photo?')){data.photos.splice(i,1);persist();renderPhotos()}}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function renderCalendar(){let base=new Date(2027,0+monthCursor,1),y=base.getFullYear(),m=base.getMonth();monthTitle.textContent=base.toLocaleDateString(undefined,{month:'long',year:'numeric'});let first=new Date(y,m,1).getDay(),days=new Date(y,m+1,0).getDate(),html=['S','M','T','W','T','F','S'].map(x=>`<div class="small" style="text-align:center">${x}</div>`).join('');for(let i=0;i<first;i++)html+='<div></div>';for(let d=1;d<=days;d++){let k=`${y}-${String(m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`,f=feastFor(k);html+=`<div class="calday ${f?'feast':''} ${k===dateKey()?'today':''}">${d}${f?'<span class="dot">✦</span>':''}</div>`}calendarGrid.innerHTML=html;feastList.innerHTML=feasts.filter(f=>new Date(f[0]+'T12:00:00').getMonth()===m).map(f=>`<div class="feastrow"><b>${new Date(f[0]+'T12:00:00').toLocaleDateString(undefined,{month:'short',day:'numeric'})} · ${f[1]}</b><small>${f[2]}</small></div>`).join('')||'<p class="small">No listed feast highlights this month.</p>'}
+function changeMonth(n){monthCursor=Math.max(0,Math.min(2,monthCursor+n));renderCalendar()}
+function renderProgress(){let entries=Object.values(data.days),days=entries.filter(d=>habitDefs.some(h=>d.habits&&d.habits[h[0]])).length,habits=entries.reduce((a,d)=>a+habitDefs.filter(h=>d.habits&&d.habits[h[0]]).length,0),st=calcStreak();pDays.textContent=days;pHabits.textContent=habits;pStreak.textContent=st;pPhotos.textContent=data.photos.length;pBar.style.width=Math.min(100,days/75*100)+'%';pText.textContent=`You've checked in on ${days} day(s). Every return is part of the journey.`;milestones.innerHTML=[1,7,14,21,30,45,60,75].map(x=>`<label class="check"><input type="checkbox" disabled ${days>=x?'checked':''}><span><strong>${x} day${x>1?'s':''}</strong><small>${days>=x?'Milestone reached':'Keep taking the next faithful step.'}</small></span></label>`).join('')}
+function exportData(){let blob=new Blob([JSON.stringify(data)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='75-heart-for-jesus-backup.json';a.click();URL.revokeObjectURL(a.href)}
+function importData(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);if(!x.days||!x.photos)throw Error();data=x;persist();renderHome();renderProgress();toast('Backup imported')}catch(err){toast('That backup file could not be read')}};r.readAsText(f)}
+function resetData(){if(confirm('This permanently clears your entries and photos from this browser. Export a backup first if you want to keep them. Continue?')){data={days:{},fields:{},photos:[]};persist();renderHome();renderHabits();renderProgress();toast('App data reset')}}
+photoDate.value=dateKey();renderHome();renderHabits();renderCalendar();renderProgress();
+</script>
+</body></html>
